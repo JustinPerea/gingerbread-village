@@ -1,0 +1,5 @@
+node_modules/
+dist/gingerbread-village.zip
+dist/gingerbread-village-standalone.html
+.DS_Store
+*.log

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FACTORY // Gingerbread Village · 3D Snow Globe</title>
+  <meta name="description" content="An orbitable Three.js gingerbread village snow globe and cozy builder sandbox inspired by Factory AI Droids." />
+  <meta property="og:title" content="Gingerbread Village — 3D Factory Snow Globe" />
+  <meta property="og:description" content="An orbitable Three.js gingerbread village snow globe and cozy builder sandbox inspired by Factory AI Droids." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://justinperea.github.io/gingerbread-village/" />
+  <meta property="og:image" content="https://justinperea.github.io/gingerbread-village/screenshots/01-hero-snow-globe.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gingerbread Village — 3D Factory Snow Globe" />
+  <meta name="twitter:description" content="An orbitable Three.js gingerbread village snow globe and cozy builder sandbox inspired by Factory AI Droids." />
+  <meta name="twitter:image" content="https://justinperea.github.io/gingerbread-village/screenshots/01-hero-snow-globe.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23020202' stroke='%232e2c2b' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23ef6f2e'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/tokens.css" />
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <!-- TOP FACTORY CONSOLE BAR -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a class="brand-lockup" href="#top" aria-label="Factory Gingerbread Village 3D Snow Globe">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-mark-dot"></span>
+        </span>
+        <span class="brand-wordmark">
+          <span>FACTORY</span>
+          <span class="brand-sep">//</span>
+          <span class="brand-sub">GINGERBREAD GLOBE</span>
+        </span>
+      </a>
+
+      <div class="topbar-center">
+        <nav class="segmented" aria-label="Sandbox mode">
+          <button type="button" class="seg-btn is-active" data-mode="inspect" aria-pressed="true">
+            <span class="seg-idx">01</span>
+            <span>INSPECT</span>
+          </button>
+          <button type="button" class="seg-btn" data-mode="build" aria-pressed="false">
+            <span class="seg-idx">02</span>
+            <span>BUILD</span>
+          </button>
+        </nav>
+
+        <button type="button" id="btn-shake" class="ctrl-btn" title="Shake the Snow Globe [Space]">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>SHAKE GLOBE</span>
+          <span class="kbd-hint">[SPC]</span>
+        </button>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="segmented" role="group" aria-label="Lighting mood">
+          <button type="button" class="seg-btn is-subtle-active" data-lighting="midnight" aria-pressed="true">MIDNIGHT</button>
+          <button type="button" class="seg-btn" data-lighting="twilight" aria-pressed="false">TWILIGHT</button>
+          <button type="button" class="seg-btn" data-lighting="aurora" aria-pressed="false">AURORA</button>
+        </div>
+
+        <button type="button" id="btn-blueprint" class="ctrl-btn" aria-pressed="false" title="Toggle CAD Blueprint Wireframe [G]">
+          <span class="status-dot is-muted" id="dot-blueprint" aria-hidden="true"></span>
+          <span>CAD</span>
+          <span class="kbd-hint">[G]</span>
+        </button>
+
+        <button type="button" id="btn-glass" class="ctrl-btn is-active" aria-pressed="true" title="Toggle Crystal Glass Dome [V]">
+          <span>GLASS</span>
+          <span class="kbd-hint">[V]</span>
+        </button>
+
+        <button type="button" id="btn-snapshot" class="ctrl-btn" title="Export PNG Snapshot [P]">
+          <span>SNAP</span>
+          <span class="kbd-hint">[P]</span>
+        </button>
+
+        <button type="button" id="btn-audio" class="ctrl-btn" aria-pressed="false" title="Toggle Cozy Audio [M]">
+          <span class="status-dot is-muted" id="dot-audio" aria-hidden="true"></span>
+          <span>AUDIO</span>
+          <span class="kbd-hint">[M]</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <!-- ABOVE-THE-FOLD BAND: COMPACT HEADER + 3D SNOW GLOBE + COZY BUILDER DOCK -->
+    <section class="above-fold-band" aria-label="3D Gingerbread Village Snow Globe">
+      <div class="scene-header">
+        <div class="scene-header-left">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>OUTPOST 04 // THREE.JS SNOW GLOBE · COZY BUILDER SANDBOX</span>
+          </div>
+          <div class="scene-title-row">
+            <h1 class="scene-title">Gingerbread Village</h1>
+            <p class="scene-subtitle">Orbit, shake, light hearths, and decorate an autonomous midnight bakery globe.</p>
+          </div>
+        </div>
+
+        <div class="scene-header-right">
+          <div class="preset-group" role="group" aria-label="Village starter presets">
+            <span class="preset-label">PRESET</span>
+            <div class="segmented">
+              <button type="button" class="seg-btn is-subtle-active" data-preset="classic">CLASSIC</button>
+              <button type="button" class="seg-btn" data-preset="candy-forest">FOREST</button>
+              <button type="button" class="seg-btn" data-preset="winter-market">MARKET</button>
+              <button type="button" class="seg-btn" data-preset="blank">CLEAR</button>
+            </div>
+          </div>
+
+          <button type="button" id="btn-milestones-jump" class="milestone-pill" title="View Cozy Milestones checklist">
+            <span>MILESTONES</span>
+            <strong id="header-milestone-count">0/6</strong>
+            <span class="milestone-pips" id="header-milestone-pips" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- FRAMED 3D SNOW GLOBE VIEWPORT + COZY BUILDER DOCK -->
+      <div class="viewport-frame">
+        <div class="globe-stage" id="globe-stage">
+          <canvas id="snowglobe-canvas" aria-label="Interactive 3D Gingerbread Village Snow Globe"></canvas>
+
+          <!-- Top-left camera presets & snowfall controls -->
+          <div class="stage-top-left">
+            <div class="stage-pill-bar" role="group" aria-label="Camera presets">
+              <button type="button" class="seg-btn is-subtle-active" data-camera="overview">OVERVIEW</button>
+              <button type="button" class="seg-btn" data-camera="street">STREET</button>
+              <button type="button" class="seg-btn" data-camera="top">TOP CAD</button>
+              <button type="button" class="seg-btn" id="btn-auto-orbit" aria-pressed="false">AUTO-ORBIT</button>
+            </div>
+
+            <div class="stage-pill-bar" role="group" aria-label="Snowfall density">
+              <button type="button" class="seg-btn is-subtle-active" data-snowfall="flurry">FLURRY</button>
+              <button type="button" class="seg-btn" data-snowfall="heavy">HEAVY</button>
+              <button type="button" class="seg-btn" data-snowfall="calm">CALM</button>
+            </div>
+          </div>
+
+          <!-- Metric Green Milestone / Crown Toast -->
+          <div id="milestone-toast" role="status" aria-live="polite" hidden>
+            <span class="toast-tag" id="milestone-toast-tag">MILESTONE</span>
+            <span id="milestone-toast-text">COZY MILESTONE COMPLETE</span>
+          </div>
+
+          <!-- Inverted #eeeeee House Inspector Dispatch Card -->
+          <aside id="inspector-card" aria-label="Structure inspector" hidden></aside>
+
+          <!-- Bottom-left live mode hint & placement telemetry -->
+          <div class="stage-bottom-left" aria-live="polite">
+            <span class="status-dot" id="stage-hint-dot" aria-hidden="true"></span>
+            <span id="stage-hint-text">DRAG TO ORBIT · SCROLL TO ZOOM · CLICK ANY HOUSE OR DROID · SPACE TO SHAKE</span>
+          </div>
+
+          <!-- Bottom-right globe status telemetry -->
+          <div class="stage-bottom-right" id="stage-coords-badge">
+            <span id="stage-mood-label">MIDNIGHT</span>
+            <span>·</span>
+            <span id="stage-coord-readout">R 9.2M</span>
+          </div>
+        </div>
+
+        <!-- COZY BUILDER SANDBOX DOCK -->
+        <div id="builder-dock" role="toolbar" aria-label="Cozy Builder Sandbox dock">
+          <div class="builder-left">
+            <div class="segmented" role="tablist" aria-label="Piece categories">
+              <button type="button" class="seg-btn is-active" data-category="houses" role="tab" aria-selected="true">HOUSES</button>
+              <button type="button" class="seg-btn" data-category="candy" role="tab" aria-selected="false">CANDY</button>
+              <button type="button" class="seg-btn" data-category="life" role="tab" aria-selected="false">LIFE</button>
+            </div>
+
+            <div class="builder-tools-row" id="builder-tools-row">
+              <!-- Populated by src/ui.js -->
+            </div>
+          </div>
+
+          <div class="builder-right">
+            <span class="builder-meta-chip" id="builder-transform-chip">ROT 0° · 1.0×</span>
+            <button type="button" id="btn-rotate-piece" class="ctrl-btn" title="Rotate piece 30 degrees [R]">
+              <span>ROT</span>
+              <span class="kbd-hint">[R]</span>
+            </button>
+            <button type="button" id="btn-scale-piece" class="ctrl-btn" title="Cycle piece scale [S]">
+              <span>SIZE</span>
+              <span class="kbd-hint">[S]</span>
+            </button>
+            <button type="button" id="btn-eraser" class="ctrl-btn" aria-pressed="false" title="Toggle Eraser mode [E]">
+              <span>ERASER</span>
+              <span class="kbd-hint">[E]</span>
+            </button>
+            <button type="button" id="btn-undo" class="ctrl-btn" title="Undo last edit [Ctrl+Z]" disabled>
+              <span>UNDO</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 TELEMETRY STRIP & COZY MILESTONES -->
+    <section id="section-milestones" class="section-block" aria-labelledby="heading-telemetry">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>01 // TELEMETRY STRIP &amp; COZY MILESTONES</span>
+          </div>
+          <h2 id="heading-telemetry" class="section-title">Outpost Metrics &amp; Crown Progress</h2>
+        </div>
+        <span class="section-meta" id="telemetry-globe-meta">DOME R 9.2M · SNOW VORTEX STANDBY</span>
+      </div>
+
+      <div class="telemetry-grid">
+        <div class="telemetry-cell">
+          <span class="telemetry-label">
+            <span>STRUCTURES &amp; PROPS</span>
+            <span class="status-dot is-green" aria-hidden="true"></span>
+          </span>
+          <span class="telemetry-value" id="telemetry-structures">6</span>
+          <span class="telemetry-sub" id="telemetry-structures-sub">6 HERO + 0 PLACED</span>
+        </div>
+
+        <div class="telemetry-cell">
+          <span class="telemetry-label">
+            <span>ACTIVE 3D DROIDS</span>
+            <span class="status-dot" aria-hidden="true"></span>
+          </span>
+          <span class="telemetry-value" id="telemetry-droids">3</span>
+          <span class="telemetry-sub" id="telemetry-droids-sub">AUTONOMOUS PATROL SYNC</span>
+        </div>
+
+        <div class="telemetry-cell">
+          <span class="telemetry-label">
+            <span>3D SNOWFLAKES</span>
+            <span class="status-dot is-muted" aria-hidden="true"></span>
+          </span>
+          <span class="telemetry-value" id="telemetry-snow">1,280</span>
+          <span class="telemetry-sub" id="telemetry-snow-sub">SPRING VORTEX PHYSICS</span>
+        </div>
+
+        <div class="telemetry-cell">
+          <span class="telemetry-label">
+            <span>COZY MILESTONES</span>
+            <span class="status-dot is-green" aria-hidden="true"></span>
+          </span>
+          <span class="telemetry-value is-green" id="telemetry-milestones">0/6</span>
+          <span class="telemetry-sub" id="telemetry-milestones-sub">UNLOCKS STAR CROWN + SLEIGH</span>
+        </div>
+      </div>
+
+      <div class="milestones-panel">
+        <div class="panel-header">
+          <span class="panel-title">
+            <span class="status-dot is-green" aria-hidden="true"></span>
+            <span>COZY BUILDER MILESTONES</span>
+          </span>
+          <span class="panel-badge" id="milestones-badge">COMPLETE ALL 6 TO UNLOCK CROWN REWARDS</span>
+        </div>
+        <div class="milestones-grid" id="milestones-grid">
+          <!-- Populated by src/ui.js -->
+        </div>
+        <div class="crown-banner" id="crown-banner">
+          <span id="crown-banner-text">REWARD LOCKED // GOLDEN SUGAR-STAR CROWN + ORBITING CANDY EXPRESS SLEIGH</span>
+          <span id="crown-banner-status">0 / 6 COMPLETE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 VILLAGE ACTIVITY LOG & HERO ARCHITECTURE MANIFEST -->
+    <section class="section-block" aria-labelledby="heading-operations">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>02 // VILLAGE ACTIVITY LOG &amp; ARCHITECTURE MANIFEST</span>
+          </div>
+          <h2 id="heading-operations" class="section-title">Console Feed &amp; Hero Structures</h2>
+        </div>
+        <span class="section-meta">CLICK FOCUS TO SMOOTH-ORBIT &amp; INSPECT</span>
+      </div>
+
+      <div class="ops-grid">
+        <div class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>VILLAGE ACTIVITY LOG</span>
+            </span>
+            <span class="panel-badge">STDOUT // LIVE</span>
+          </div>
+          <div id="dispatch-log-feed" role="log" aria-live="polite" aria-label="Village activity log"></div>
+          <div id="dispatch-cmd-bar" aria-label="Console quick commands"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">
+              <span class="status-dot is-green" aria-hidden="true"></span>
+              <span>HERO ARCHITECTURE MANIFEST</span>
+            </span>
+            <span class="panel-badge">6 CANONICAL STRUCTURES</span>
+          </div>
+          <div class="manifest-wrap">
+            <table class="manifest-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>STRUCTURE</th>
+                  <th>ROLE</th>
+                  <th>OVEN</th>
+                  <th>ICING</th>
+                  <th>HEARTH</th>
+                  <th>CAMERA</th>
+                </tr>
+              </thead>
+              <tbody id="manifest-table-body">
+                <!-- Populated by src/ui.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 DESIGN SYSTEM & CONTROLS -->
+    <footer class="section-block" aria-labelledby="heading-design-system">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>03 // DESIGN SYSTEM &amp; CONTROLS</span>
+          </div>
+          <h2 id="heading-design-system" class="section-title">Factory × Gingerbread Tokens &amp; Shortcuts</h2>
+        </div>
+        <span class="section-meta">GEIST 400 · GEIST MONO 12PX · THREE.JS WEBGL</span>
+      </div>
+
+      <div class="footer-band">
+        <div class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">SURFACE &amp; SIGNAL TOKENS</span>
+            <span class="panel-badge">MONOCHROME + 2 SIGNALS</span>
+          </div>
+          <div class="swatch-grid">
+            <div class="swatch-item">
+              <span class="swatch-chip" style="background:#020202;"></span>
+              <span class="swatch-meta">
+                <span class="swatch-name">Void Console</span>
+                <span class="swatch-hex">#020202</span>
+              </span>
+            </div>
+            <div class="swatch-item">
+              <span class="swatch-chip" style="background:#101010;"></span>
+              <span class="swatch-meta">
+                <span class="swatch-name">Dark Canvas</span>
+                <span class="swatch-hex">#101010</span>
+              </span>
+            </div>
+            <div class="swatch-item">
+              <span class="swatch-chip" style="background:#eeeeee;"></span>
+              <span class="swatch-meta">
+                <span class="swatch-name">Bone Dispatch</span>
+                <span class="swatch-hex">#EEEEEE</span>
+              </span>
+            </div>
+            <div class="swatch-item">
+              <span class="swatch-chip" style="background:#ef6f2e;"></span>
+              <span class="swatch-meta">
+                <span class="swatch-name">Signal Orange</span>
+                <span class="swatch-hex">#EF6F2E</span>
+              </span>
+            </div>
+            <div class="swatch-item">
+              <span class="swatch-chip" style="background:#a0ca92;"></span>
+              <span class="swatch-meta">
+                <span class="swatch-name">Metric Green</span>
+                <span class="swatch-hex">#A0CA92</span>
+              </span>
+            </div>
+            <div class="swatch-item">
+              <span class="swatch-chip" style="background:#8b5429;"></span>
+              <span class="swatch-meta">
+                <span class="swatch-name">Spiced Biscuit</span>
+                <span class="swatch-hex">#8B5429</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">KEYBOARD SHORTCUTS</span>
+            <span class="panel-badge">GLOBAL + SANDBOX</span>
+          </div>
+          <div class="shortcuts-grid">
+            <div class="shortcut-row">
+              <span>Shake Snow Globe</span>
+              <span class="kbd-key">SPACE</span>
+            </div>
+            <div class="shortcut-row">
+              <span>Inspect / Build</span>
+              <span class="kbd-key">1 / 2</span>
+            </div>
+            <div class="shortcut-row">
+              <span>Blueprint CAD</span>
+              <span class="kbd-key">G</span>
+            </div>
+            <div class="shortcut-row">
+              <span>Toggle Glass Dome</span>
+              <span class="kbd-key">V</span>
+            </div>
+            <div class="shortcut-row">
+              <span>Rotate / Scale Piece</span>
+              <span class="kbd-key">R / S</span>
+            </div>
+            <div class="shortcut-row">
+              <span>Eraser / Undo</span>
+              <span class="kbd-key">E / CTRL+Z</span>
+            </div>
+            <div class="shortcut-row">
+              <span>PNG Snapshot</span>
+              <span class="kbd-key">P</span>
+            </div>
+            <div class="shortcut-row">
+              <span>Audio / Deselect</span>
+              <span class="kbd-key">M / ESC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-colophon">
+        <span>FACTORY // GINGERBREAD VILLAGE · 3D SNOW GLOBE OUTPOST 04</span>
+        <span>COZY BUILDER SANDBOX · PERSISTED IN LOCALSTORAGE</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="dist/app.bundle.js"></script>
+</body>
+</html>
